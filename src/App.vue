@@ -541,7 +541,7 @@ const mobileSummary = computed(() => {
             <p>
               Built by
               <a
-                href="https://rith-1437.github.io/protfolio_professional_done/"
+                href="https://rin-nairith.vercel.app"
                 target="_blank"
                 rel="author noopener"
                 class="text-white/80 underline underline-offset-2 hover:text-white"
