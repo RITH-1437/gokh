@@ -11,7 +11,7 @@
           <Avatar :name="member.name" :role="member.role" size="lg" :tone="memberIndex(member.id)" />
           <button
             v-if="editingMemberId !== member.id"
-            class="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-white border border-stone-200 text-ink-mute shadow-soft flex items-center justify-center hover:text-cambodia-700 hover:border-cambodia-300 transition-colors"
+            class="absolute -bottom-1 -right-1 w-7 h-7 rounded-full bg-white border border-stone-200 text-ink-mute shadow-soft flex items-center justify-center hover:text-cambodia-700 hover:border-cambodia-300 transition-colors focus-ring"
             title="Edit name"
             aria-label="Edit name"
             @click="startEdit(member)"
@@ -26,7 +26,7 @@
               v-model="editingMemberName"
               aria-label="Traveler name"
               maxlength="50"
-              class="w-20 h-8 px-2 text-[13px] rounded-lg border border-cambodia-400 focus:outline-none focus:ring-4 focus:ring-cambodia-100"
+              class="w-20 h-9 px-2 text-[13px] rounded-lg border border-cambodia-400 focus:outline-none focus:ring-4 focus:ring-cambodia-100"
               @keyup.enter="saveEdit"
               @keyup.esc="cancelEdit"
               @blur="saveEdit"
@@ -40,10 +40,10 @@
           </div>
         </div>
 
-        <div v-if="editingMemberId !== member.id" class="flex gap-0.5 opacity-60 hover:opacity-100 transition-opacity">
+        <div v-if="editingMemberId !== member.id" class="flex gap-0.5 opacity-60 hover:opacity-100 focus-within:opacity-100 transition-opacity">
           <button
             v-if="member.role !== 'leader'"
-            class="p-1 rounded-full text-ink-mute hover:text-sand-600 transition-colors"
+            class="p-2 rounded-full text-ink-mute hover:text-sand-600 hover:bg-stone-100 transition-colors focus-ring"
             title="Make trip leader"
             aria-label="Make trip leader"
             @click="makeLeader(member)"
@@ -51,7 +51,7 @@
             <Icon name="crown" :size="14" />
           </button>
           <button
-            class="p-1 rounded-full text-ink-mute hover:text-clay-600 transition-colors"
+            class="p-2 rounded-full text-ink-mute hover:text-clay-600 hover:bg-stone-100 transition-colors focus-ring"
             title="Remove traveler"
             aria-label="Remove traveler"
             @click="removeMember(member)"
@@ -96,7 +96,7 @@
     <div v-if="showAdd" :class="['animate-slide-down sm:animate-fade-up', 'sm:mt-4', 'max-sm:fixed max-sm:inset-x-0 max-sm:bottom-0 max-sm:rounded-t-3xl max-sm:bg-white max-sm:p-5 max-sm:shadow-lift max-sm:z-40']">
       <div class="flex items-center justify-between sm:hidden mb-3">
         <p class="font-bold text-ink">Add traveler</p>
-        <button class="p-1.5 rounded-full hover:bg-stone-100" @click="showAdd = false" aria-label="Close">
+        <button class="p-1.5 rounded-full hover:bg-stone-100 focus-ring" @click="showAdd = false" aria-label="Close">
           <Icon name="x" :size="16" />
         </button>
       </div>

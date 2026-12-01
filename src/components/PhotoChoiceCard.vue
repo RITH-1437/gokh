@@ -44,7 +44,7 @@
       <div :class="['font-extrabold text-white leading-tight drop-shadow', compact ? 'text-[12.5px] min-[400px]:text-[13.5px] sm:text-lg [overflow-wrap:anywhere]' : 'text-xl truncate']">
         {{ title }}
       </div>
-      <div v-if="subtitle" :class="['text-white/80 leading-snug mt-0.5', compact ? 'hidden sm:block text-[12.5px]' : 'text-[13px]']">
+      <div v-if="subtitle" :class="['text-white/85 leading-snug mt-0.5', compact ? 'text-[12px] sm:text-[12.5px]' : 'text-[13px]']">
         {{ subtitle }}
       </div>
       <div :class="['flex items-center justify-between gap-2', compact ? 'mt-2 sm:mt-3' : 'mt-3']">

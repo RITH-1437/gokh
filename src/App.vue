@@ -294,6 +294,12 @@ const mobileSummary = computed(() => {
 
 <template>
   <div class="min-h-screen relative overflow-x-clip">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2.5 focus:rounded-xl focus:bg-cambodia-700 focus:text-white focus:font-semibold focus:shadow-lift focus:outline-none focus:ring-4 focus:ring-cambodia-200"
+    >
+      Skip to main content
+    </a>
     <AppHeader :is-sharing="isSharing" @share="handleShare" />
 
     <!-- Shared trip indicator -->
@@ -315,13 +321,13 @@ const mobileSummary = computed(() => {
             <span class="text-white/80"> You're viewing a trip someone shared — edit to make it yours.</span>
           </template>
         </span>
-        <button class="flex-none px-2 py-1 rounded-lg hover:bg-white/15 transition-colors font-semibold" @click="clearSharedTripFlag">
+        <button type="button" class="flex-none px-2 py-1 rounded-lg hover:bg-white/15 transition-colors font-semibold focus-visible:outline-2 focus-visible:outline-white" @click="clearSharedTripFlag">
           Dismiss
         </button>
       </div>
     </div>
 
-    <main class="relative">
+    <main id="main-content" tabindex="-1" class="relative focus:outline-none">
       <HeroSection
         :trip="trip"
         :loaded-from-url="loadedFromUrl"
@@ -477,7 +483,7 @@ const mobileSummary = computed(() => {
 
             <!-- Start over -->
             <div class="pl-[44px] sm:pl-[58px] pb-4">
-              <button class="inline-flex items-center gap-1.5 text-[13px] font-semibold text-ink-mute hover:text-clay-600 transition-colors" @click="handleReset">
+              <button type="button" class="inline-flex items-center gap-1.5 text-[13px] font-semibold text-ink-mute hover:text-clay-600 transition-colors focus-ring rounded-lg px-2 py-1" @click="handleReset">
                 Start over
               </button>
             </div>

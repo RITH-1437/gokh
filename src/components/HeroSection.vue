@@ -111,7 +111,7 @@
         :href="heroCredit.source"
         target="_blank"
         rel="noopener noreferrer"
-        class="absolute bottom-3 right-4 text-[10.5px] text-white/55 hover:text-white/90 transition-colors"
+        class="absolute bottom-20 right-4 lg:bottom-3 max-w-[80%] text-right text-[11px] text-white/80 hover:text-white transition-colors focus-ring rounded"
       >
         Photo: {{ heroCredit.author }} · {{ heroCredit.license }}
       </a>

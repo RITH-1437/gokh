@@ -1,11 +1,11 @@
 <template>
   <div class="space-y-5">
-    <div class="grid grid-cols-3 gap-2.5 sm:gap-3.5 md:gap-4">
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-3.5 md:gap-4">
       <PhotoChoiceCard
         v-for="option in options"
         :key="option.value"
         compact
-        class="h-[190px] sm:h-[240px] md:h-[280px]"
+        class="h-[200px] sm:h-[240px] md:h-[280px]"
         :title="option.label"
         :image="option.image"
         :emoji="option.emoji"

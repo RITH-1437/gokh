@@ -149,7 +149,8 @@
 
               <div class="flex flex-col gap-1 shrink-0">
                 <button
-                  class="p-1.5 rounded-lg text-ink-mute hover:text-cambodia-700 hover:bg-cambodia-50 transition-colors"
+                  type="button"
+                  class="p-2.5 sm:p-1.5 rounded-lg text-ink-mute hover:text-cambodia-700 hover:bg-cambodia-50 transition-colors focus-ring"
                   title="Edit activity"
                   aria-label="Edit activity"
                   @click="startEdit(dayIndex, actIndex)"
@@ -157,7 +158,8 @@
                   <Icon name="edit" :size="14" />
                 </button>
                 <button
-                  class="p-1.5 rounded-lg text-ink-mute hover:text-clay-600 hover:bg-clay-100 transition-colors"
+                  type="button"
+                  class="p-2.5 sm:p-1.5 rounded-lg text-ink-mute hover:text-clay-600 hover:bg-clay-100 transition-colors focus-ring"
                   title="Remove activity"
                   aria-label="Remove activity"
                   @click="removeActivity(dayIndex, actIndex)"
@@ -181,18 +183,19 @@
               />
               <p v-if="editError" class="text-[13px] text-clay-600 animate-fade-in" role="alert">{{ editError }}</p>
               <div class="flex gap-2">
-                <input v-model="editForm.startTime" type="time" class="field !h-11 flex-1" />
-                <input v-model="editForm.endTime" type="time" class="field !h-11 flex-1" />
+                <input v-model="editForm.startTime" type="time" aria-label="Start time" class="field !h-11 flex-1" />
+                <input v-model="editForm.endTime" type="time" aria-label="End time" class="field !h-11 flex-1" />
               </div>
               <textarea
                 v-model="editForm.description"
                 rows="2"
                 placeholder="Notes (optional)"
+                aria-label="Activity notes"
                 class="field !h-auto py-3 resize-none"
               />
               <div class="flex gap-2 justify-end">
-                <button class="btn-ghost !h-10 !px-4 text-sm" @click="cancelEdit">Cancel</button>
-                <button class="btn-primary !h-10 !px-5 text-sm" @click="saveEdit(dayIndex, actIndex)">
+                <button type="button" class="btn-ghost !h-10 !px-4 text-sm" @click="cancelEdit">Cancel</button>
+                <button type="button" class="btn-primary !h-10 !px-5 text-sm" @click="saveEdit(dayIndex, actIndex)">
                   Save
                 </button>
               </div>
@@ -212,16 +215,17 @@
               @keyup.enter="saveDraft(dayIndex)"
             />
             <div class="flex gap-2">
-              <input v-model="draft.startTime" type="time" class="field !h-11 flex-1" />
-              <input v-model="draft.endTime" type="time" class="field !h-11 flex-1" />
+              <input v-model="draft.startTime" type="time" aria-label="New activity start time" class="field !h-11 flex-1" />
+              <input v-model="draft.endTime" type="time" aria-label="New activity end time" class="field !h-11 flex-1" />
             </div>
             <textarea
               v-model="draft.description"
               rows="2"
               placeholder="Notes (optional)"
+              aria-label="New activity notes"
               class="field !h-auto py-3 resize-none"
             />
-            <p v-if="draftError" class="text-[13px] text-clay-600 animate-fade-in">{{ draftError }}</p>
+            <p v-if="draftError" class="text-[13px] text-clay-600 animate-fade-in" role="alert">{{ draftError }}</p>
             <div class="flex gap-2 justify-end">
               <button class="btn-ghost !h-10 !px-4 text-sm" @click="cancelDraft">Cancel</button>
               <button class="btn-primary !h-10 !px-5 text-sm" @click="saveDraft(dayIndex)">

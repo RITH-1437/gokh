@@ -33,6 +33,13 @@
   button:disabled {
     cursor: not-allowed;
   }
+
+  /* Links, buttons, and other interactive roles get the same keyboard affordance */
+  :where(a, button, [role='button'], summary):focus-visible {
+    outline: 3px solid theme('colors.cambodia.500');
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
 }
 
 @layer components {

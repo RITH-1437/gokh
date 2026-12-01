@@ -18,8 +18,9 @@
           v-for="curr in currencies"
           :key="curr"
           type="button"
-          class="relative z-10 flex-1 px-4 sm:px-5 py-1.5 text-[13px] font-bold rounded-xl transition-colors duration-200"
+          class="relative z-10 flex-1 px-4 sm:px-5 py-1.5 text-[13px] font-bold rounded-xl transition-colors duration-200 focus-ring"
           :class="budget.currency === curr ? 'text-cambodia-700' : 'text-ink-mute hover:text-ink'"
+          :aria-pressed="budget.currency === curr"
           @click="selectCurrency(curr)"
         >
           {{ curr }}
@@ -37,7 +38,7 @@
           inputmode="decimal"
           aria-label="Trip budget amount"
           :placeholder="budget.currency === 'USD' ? '100' : '400,000'"
-          class="w-full max-w-[300px] bg-transparent text-5xl sm:text-6xl font-extrabold text-ink tnum focus:outline-none border-b-2 border-transparent focus:border-cambodia-300 transition-colors"
+          class="w-full max-w-[300px] bg-transparent text-5xl sm:text-6xl font-extrabold text-ink tnum rounded-lg focus:outline-none border-b-2 border-transparent focus:border-cambodia-400 focus-visible:ring-4 focus-visible:ring-cambodia-100 transition-colors"
           @input="handleBudgetInput"
         />
       </div>
